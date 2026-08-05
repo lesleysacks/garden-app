@@ -11,6 +11,16 @@ Use Python 3:
 python garden_advice.py
 ```
 
+Enter one of the supported weather values (`summer` or `winter`) and one of
+the supported plant types (`flower` or `vegetable`) when prompted. Input is
+case-insensitive and surrounding whitespace is ignored.
+
+Run the automated tests with:
+
+```bash
+python -m unittest -v
+```
+
 ## Planned improvements
 
 1. Replace the hardcoded plant and weather values with validated user input.
