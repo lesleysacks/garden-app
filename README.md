@@ -21,7 +21,7 @@ Run the automated tests with:
 python -m unittest -v
 ```
 
-## Planned improvements
+## Completed improvements
 
 1. Replace the hardcoded plant and weather values with validated user input.
 2. Refactor advice generation into documented functions backed by clear data

@@ -3,8 +3,40 @@ import sys
 import unittest
 from pathlib import Path
 
+from garden_advice import (
+    generate_advice,
+    get_validation_errors,
+    normalize_choice,
+)
+
 
 SCRIPT = Path(__file__).with_name("garden_advice.py")
+
+
+class GardenAdviceFunctionTests(unittest.TestCase):
+    def test_normalize_choice_ignores_case_and_whitespace(self):
+        self.assertEqual(normalize_choice(" SUMMER "), "summer")
+
+    def test_generate_advice_combines_dictionary_values(self):
+        self.assertEqual(
+            generate_advice("winter", "vegetable"),
+            (
+                "Protect your plants from frost with covers.\n"
+                "Keep an eye out for pests!"
+            ),
+        )
+
+    def test_validation_reports_all_unsupported_values(self):
+        self.assertEqual(
+            get_validation_errors("spring", "tree"),
+            [
+                "Unsupported weather: spring. Choose summer or winter.",
+                (
+                    "Unsupported plant type: tree. "
+                    "Choose flower or vegetable."
+                ),
+            ],
+        )
 
 
 class GardenAdviceCLITests(unittest.TestCase):

@@ -1,37 +1,59 @@
-# Supported values for the command-line prompts
-SUPPORTED_WEATHER = ("summer", "winter")
-SUPPORTED_PLANT_TYPES = ("flower", "vegetable")
+"""Generate gardening advice from validated command-line input."""
 
-# Ask for and normalize the weather and plant type
-weather = input("Enter weather (summer or winter): ").strip().lower()
-plant_type = input("Enter plant type (flower or vegetable): ").strip().lower()
 
-# Reject unsupported values with clear guidance
-validation_errors = []
-if weather not in SUPPORTED_WEATHER:
-    validation_errors.append(
-        f"Unsupported weather: {weather}. Choose summer or winter."
+WEATHER_ADVICE = {
+    "summer": "Water your plants regularly and provide some shade.",
+    "winter": "Protect your plants from frost with covers.",
+}
+
+PLANT_ADVICE = {
+    "flower": "Use fertiliser to encourage blooms.",
+    "vegetable": "Keep an eye out for pests!",
+}
+
+
+def normalize_choice(value):
+    """Return a case-insensitive choice without surrounding whitespace."""
+    return value.strip().lower()
+
+
+def get_validation_errors(weather, plant_type):
+    """Return clear validation errors for unsupported input values."""
+    errors = []
+    if weather not in WEATHER_ADVICE:
+        errors.append(
+            f"Unsupported weather: {weather}. Choose summer or winter."
+        )
+    if plant_type not in PLANT_ADVICE:
+        errors.append(
+            f"Unsupported plant type: {plant_type}. "
+            "Choose flower or vegetable."
+        )
+    return errors
+
+
+def generate_advice(weather, plant_type):
+    """Return the combined weather and plant advice for valid choices."""
+    return f"{WEATHER_ADVICE[weather]}\n{PLANT_ADVICE[plant_type]}"
+
+
+def main():
+    """Prompt for choices, validate them, and print gardening advice."""
+    weather = normalize_choice(
+        input("Enter weather (summer or winter): ")
     )
-if plant_type not in SUPPORTED_PLANT_TYPES:
-    validation_errors.append(
-        f"Unsupported plant type: {plant_type}. Choose flower or vegetable."
+    plant_type = normalize_choice(
+        input("Enter plant type (flower or vegetable): ")
     )
-if validation_errors:
-    print("\n".join(validation_errors))
-    raise SystemExit(1)
 
-# Determine advice based on the weather
-advice = ""
-if weather == "summer":
-    advice += "Water your plants regularly and provide some shade.\n"
-elif weather == "winter":
-    advice += "Protect your plants from frost with covers.\n"
+    validation_errors = get_validation_errors(weather, plant_type)
+    if validation_errors:
+        print("\n".join(validation_errors))
+        return 1
 
-# Determine advice based on the plant type
-if plant_type == "flower":
-    advice += "Use fertiliser to encourage blooms."
-elif plant_type == "vegetable":
-    advice += "Keep an eye out for pests!"
+    print(generate_advice(weather, plant_type))
+    return 0
 
-# Print the generated advice
-print(advice)
+
+if __name__ == "__main__":
+    raise SystemExit(main())
